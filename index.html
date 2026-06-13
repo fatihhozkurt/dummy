@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div id="particles" aria-hidden="true"></div>
+
+  <main class="card">
+
+    <!-- SAYFA 1: Davet -->
+    <section class="page active" id="page1" aria-label="Davet">
+      <div class="dog-wrap">
+        <img
+          id="heroImg"
+          src="https://i.pinimg.com/736x/81/a7/33/81a7334e66ad9b0c0d86d732c4c02e0b.jpg"
+          alt="Sevimli kedi"
+          width="120"
+          height="120"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+      <p class="title">Sana bir date teklif etsem?</p>
+      <p class="subtitle">Bizde zorlama yok ama buna evet denir, senin için o kadar site yaptık yani</p>
+      <div class="yes-no-row">
+        <button class="btn-yes" id="btnYes" type="button">Evet ♥</button>
+        <button class="btn-no" id="btnNo" type="button">hayır</button>
+      </div>
+    </section>
+
+    <!-- SAYFA 2: Aktivite -->
+    <section class="page" id="page2" aria-label="Aktivite seçimi">
+      <p class="title">Ne yapmak istersin?</p>
+      <p class="subtitle">İnisiyatif almayı severim ama sen yine de...</p>
+      <div class="vibe-grid" role="listbox" aria-label="Aktivite seçenekleri">
+        <button class="vibe-item" type="button" role="option" aria-selected="false" data-vibe="☕ Kahve">
+          <span class="vibe-emoji" aria-hidden="true">☕</span>
+          <span class="vibe-label">Kahve</span>
+        </button>
+        <button class="vibe-item" type="button" role="option" aria-selected="false" data-vibe="🍽️ Akşam yemeği">
+          <span class="vibe-emoji" aria-hidden="true">🍽️</span>
+          <span class="vibe-label">Akşam yemeği</span>
+        </button>
+        <button class="vibe-item" type="button" role="option" aria-selected="false" data-vibe="🌊 Boğaz turu">
+          <span class="vibe-emoji" aria-hidden="true">🌊</span>
+          <span class="vibe-label">Boğaz turu</span>
+        </button>
+        <button class="vibe-item" type="button" role="option" aria-selected="false" data-vibe="🥐 Brunch">
+          <span class="vibe-emoji" aria-hidden="true">🥐</span>
+          <span class="vibe-label">Brunch</span>
+        </button>
+        <button class="vibe-item" type="button" role="option" aria-selected="false" data-vibe="🍮 Tatlıcı">
+          <span class="vibe-emoji" aria-hidden="true">🍮</span>
+          <span class="vibe-label">Senden tatlı olmasın, bildiğim bir tatlıcı var</span>
+        </button>
+        <button class="vibe-item" type="button" role="option" aria-selected="false" data-vibe="🎵 Konser">
+          <span class="vibe-emoji" aria-hidden="true">🎵</span>
+          <span class="vibe-label">Güzel konserler var gibi</span>
+        </button>
+      </div>
+      <button class="btn-primary btn-mt btn-disabled" id="btnVibeNext" type="button" disabled>Devam →</button>
+    </section>
+
+    <!-- SAYFA 3: Tarih/saat -->
+    <section class="page" id="page3" aria-label="Tarih seçimi">
+      <p class="title">Ne zaman müsaitsin?</p>
+      <p class="subtitle">Sana uygun bir gün ve saat seç</p>
+
+      <div class="form-group">
+        <label class="form-label" for="datePicker">Gün</label>
+        <input class="form-input" type="date" id="datePicker" required autocomplete="off" />
+        <span class="field-error" id="dateError">Geçmiş bir tarih seçemezsin</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="timePicker">Saat</label>
+        <div class="select-wrap">
+          <select class="form-select" id="timePicker" required>
+            <option value="">Saat seç...</option>
+            <option value="12:00">12:00 — Öğle</option>
+            <option value="15:00">15:00 — Öğleden sonra</option>
+            <option value="17:00">17:00 — Akşamüstü</option>
+            <option value="19:00">19:00 — Akşam</option>
+            <option value="20:00">20:00 — Gece</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary btn-mt" id="btnConfirm" type="button">Tarihi ayarla →</button>
+    </section>
+
+    <!-- SAYFA 4: Onay -->
+    <section class="page" id="page4" aria-label="Onay">
+      <span class="big-emoji" aria-hidden="true">🎉</span>
+      <p class="title" id="finalTitle">görüşürüz</p>
+      <div class="summary-box" aria-live="polite">
+        <div class="summary-row">
+          <span class="icon" aria-hidden="true">✨</span>
+          <span id="finalVibe" class="val"></span>
+        </div>
+        <div class="summary-row">
+          <span class="icon" aria-hidden="true">📅</span>
+          <span id="finalDate" class="val"></span>
+        </div>
+        <div class="summary-row">
+          <span class="icon" aria-hidden="true">⏰</span>
+          <span id="finalTime" class="val"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
